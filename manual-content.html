@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktuelle Hinweise - DHL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="manual-content.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <header class="dhl-header">
+            <div class="logo-section">
+                <img src="../src/assets/dhl-logo.png" alt="DHL Logo" class="dhl-logo" id="dhlLogo">
+                <div class="logo-divider"></div>
+                <h1 class="header-title" id="pageTitle">Aktuelle Hinweise</h1>
+            </div>
+            <div class="clock-section">
+                <div class="clock-time" id="currentTime">00:00:00</div>
+                <div class="clock-date" id="currentDate">Laden...</div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <div class="update-info">
+                    <svg class="icon icon-sm">
+                        <use href="#clock-icon"></use>
+                    </svg>
+                    <span>Letzte Aktualisierung: <span id="lastUpdate">Laden...</span></span>
+                </div>
+            </div>
+
+            <div class="content-grid" id="contentGrid">
+                <!-- Content items will be inserted here -->
+            </div>
+
+            <div class="no-content" id="noContent" style="display: none;">
+                <svg class="icon icon-lg text-muted">
+                    <use href="#info-icon"></use>
+                </svg>
+                <h3>Keine Inhalte verfügbar</h3>
+                <p>Derzeit sind keine manuellen Inhalte vorhanden.</p>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Inhalte werden geladen...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <g id="info-icon">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m15 9-6 0"/>
+                <path d="m9 15 6 0"/>
+                <path d="m12 17.02l.01 0"/>
+                <path d="m12 6.98l.01 0"/>
+            </g>
+            <g id="alert-triangle-icon">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+            </g>
+            <g id="check-circle-icon">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </g>
+            <g id="clock-icon">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+            </g>
+        </defs>
+    </svg>
+
+    <script src="manual-content.js"></script>
+</body>
+</html>

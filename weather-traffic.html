@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wetter & Verkehr - DHL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="weather-traffic.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <header class="dhl-header">
+            <div class="logo-section">
+                <img src="../src/assets/dhl-logo.png" alt="DHL Logo" class="dhl-logo" id="dhlLogo">
+                <div class="logo-divider"></div>
+                <h1 class="header-title">Wetter & Verkehr</h1>
+            </div>
+            <div class="clock-section">
+                <div class="clock-time" id="currentTime">00:00:00</div>
+                <div class="clock-date" id="currentDate">Laden...</div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Weather Section -->
+            <div class="weather-section">
+                <div class="card weather-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <svg class="icon weather-icon" id="mainWeatherIcon">
+                                <use href="#cloud-icon"></use>
+                            </svg>
+                            Aktuelles Wetter - Frankfurt am Main
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="weather-main">
+                            <div class="temperature" id="currentTemp">22°C</div>
+                            <div class="weather-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Luftfeuchtigkeit:</span>
+                                    <span class="detail-value" id="humidity">65%</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Windgeschwindigkeit:</span>
+                                    <span class="detail-value" id="windSpeed">15 km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-forecast">
+                            <h3 class="forecast-title">3-Tage Vorhersage</h3>
+                            <div class="forecast-grid" id="forecastGrid">
+                                <!-- Forecast items will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Section -->
+            <div class="traffic-section">
+                <div class="card traffic-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <svg class="icon text-dhl-red">
+                                <use href="#navigation-icon"></use>
+                            </svg>
+                            Verkehrslage Frankfurt
+                        </h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="traffic-list" id="trafficList">
+                            <!-- Traffic items will be inserted here -->
+                        </div>
+                        
+                        <div class="traffic-update">
+                            <div class="update-time">
+                                Letzte Aktualisierung: <span id="lastUpdate">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <g id="cloud-icon">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </g>
+            <g id="sun-icon">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="m12 2 0 2"/>
+                <path d="m12 20 0 2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="m2 12 2 0"/>
+                <path d="m20 12 2 0"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </g>
+            <g id="cloud-rain-icon">
+                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                <path d="m16 14-3 5-3-5"/>
+                <path d="m8 14-3 5"/>
+                <path d="m16 14 3 5"/>
+            </g>
+            <g id="navigation-icon">
+                <polygon points="3,11 22,2 13,21 11,13 3,11"/>
+            </g>
+            <g id="check-circle-icon">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </g>
+            <g id="alert-triangle-icon">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+            </g>
+        </defs>
+    </svg>
+
+    <script src="weather-traffic.js"></script>
+</body>
+</html>

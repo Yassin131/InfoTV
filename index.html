@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHL Infotafel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="info-display">
+        <!-- Progress indicator -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- Page indicators -->
+        <div class="page-indicators" id="pageIndicators">
+            <div class="indicator active" title="Wetter & Verkehr"></div>
+            <div class="indicator" title="Aktuelle Hinweise"></div>
+            <div class="indicator" title="Ankündigungen"></div>
+        </div>
+
+        <!-- Content frame -->
+        <iframe id="contentFrame" src="weather-traffic.html" frameborder="0"></iframe>
+
+        <!-- Keyboard shortcut info -->
+        <div class="shortcut-info">
+            F11 für Vollbild • ESC zum Beenden
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

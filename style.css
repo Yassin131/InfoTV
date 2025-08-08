@@ -1,0 +1,296 @@
+/* DHL Corporate Design System */
+:root {
+    /* DHL Brand Colors */
+    --dhl-red: #BA0C2F;
+    --dhl-yellow: #FFCC00;
+    
+    /* Background System */
+    --background: #1C1C1C;
+    --foreground: #FAFAFA;
+    
+    /* Card System */
+    --card: #242424;
+    --card-foreground: #F5F5F5;
+    
+    /* Muted System */
+    --muted: #333333;
+    --muted-foreground: #B3B3B3;
+    
+    /* Border System */
+    --border: #404040;
+    
+    /* Alert/Status Colors */
+    --success: #10B981;
+    --success-foreground: #FFFFFF;
+    --warning: #F59E0B;
+    --warning-foreground: #1A1A1A;
+    --info: #3B82F6;
+    --info-foreground: #FFFFFF;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    
+    /* Typography */
+    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Shadows */
+    --shadow-dhl: 0 4px 20px rgba(186, 12, 47, 0.3);
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-elevation: 0 8px 32px rgba(0, 0, 0, 0.12);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.info-display {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--background) 0%, #141414 100%);
+}
+
+/* Progress bar */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--muted);
+    z-index: 1000;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, var(--dhl-red) 0%, #D4154A 100%);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* Page indicators */
+.page-indicators {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    z-index: 1000;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(179, 179, 179, 0.5);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.indicator.active {
+    background: var(--dhl-yellow);
+    transform: scale(1.25);
+}
+
+/* Content frame */
+#contentFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Keyboard shortcut info */
+.shortcut-info {
+    position: fixed;
+    bottom: 8px;
+    left: 8px;
+    font-size: 12px;
+    color: rgba(179, 179, 179, 0.5);
+    z-index: 1000;
+}
+
+/* Common component styles */
+.dhl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    background: linear-gradient(180deg, var(--background) 0%, #141414 100%);
+    border-bottom: 2px solid var(--dhl-yellow);
+}
+
+.dhl-header .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.dhl-logo {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-divider {
+    height: 48px;
+    width: 1px;
+    background: rgba(255, 204, 0, 0.6);
+}
+
+.header-title {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: var(--font-display);
+    color: var(--foreground);
+}
+
+.clock-section {
+    text-align: right;
+}
+
+.clock-time {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: var(--font-display);
+    color: var(--dhl-yellow);
+}
+
+.clock-date {
+    font-size: 16px;
+    color: var(--muted-foreground);
+    margin-top: 4px;
+}
+
+/* Card styles */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-elevation);
+}
+
+.card-header {
+    padding: 24px 24px 16px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: var(--font-display);
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-content {
+    padding: 24px;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-destructive {
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+}
+
+.badge-secondary {
+    background: var(--muted);
+    color: var(--foreground);
+}
+
+.badge-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+}
+
+/* Icon styles */
+.icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.icon-lg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Color utilities */
+.text-dhl-red { color: var(--dhl-red); }
+.text-dhl-yellow { color: var(--dhl-yellow); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-info { color: var(--info); }
+.text-destructive { color: var(--destructive); }
+.text-muted { color: var(--muted-foreground); }
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .dhl-header {
+        padding: 24px;
+    }
+    
+    .header-title {
+        font-size: 32px;
+    }
+    
+    .clock-time {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dhl-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .logo-section {
+        justify-content: center;
+    }
+    
+    .clock-section {
+        text-align: center;
+    }
+}

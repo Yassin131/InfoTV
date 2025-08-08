@@ -1,0 +1,254 @@
+/* Weather & Traffic Page Specific Styles */
+
+.page-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--background) 0%, #141414 100%);
+}
+
+.main-content {
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    height: calc(100vh - 120px);
+}
+
+/* Weather Section */
+.weather-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-card {
+    flex: 1;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.temperature {
+    font-size: 72px;
+    font-weight: bold;
+    color: var(--dhl-yellow);
+    line-height: 1;
+}
+
+.weather-details {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-foreground);
+}
+
+.detail-value {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.weather-forecast {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.forecast-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--foreground);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.forecast-item {
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--muted);
+}
+
+.forecast-day {
+    font-size: 14px;
+    color: var(--muted-foreground);
+    margin-bottom: 8px;
+}
+
+.forecast-icon {
+    width: 32px;
+    height: 32px;
+    margin: 8px auto;
+}
+
+.forecast-temp {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--foreground);
+    margin-top: 8px;
+}
+
+/* Traffic Section */
+.traffic-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.traffic-card {
+    flex: 1;
+}
+
+.traffic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.traffic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--muted);
+    border-left: 4px solid transparent;
+    transition: var(--transition-smooth);
+}
+
+.traffic-item.normal {
+    border-left-color: var(--success);
+}
+
+.traffic-item.warning {
+    border-left-color: var(--warning);
+}
+
+.traffic-item.critical {
+    border-left-color: var(--destructive);
+}
+
+.traffic-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.traffic-route {
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 4px;
+}
+
+.traffic-description {
+    font-size: 14px;
+    color: var(--muted-foreground);
+}
+
+.traffic-delay {
+    text-align: right;
+    min-width: 80px;
+}
+
+.delay-time {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--destructive);
+}
+
+.delay-label {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+.traffic-update {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.update-time {
+    font-size: 14px;
+    color: var(--muted-foreground);
+}
+
+/* Weather Icons */
+.weather-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.weather-icon.sunny {
+    color: var(--dhl-yellow);
+}
+
+.weather-icon.rainy {
+    color: var(--info);
+}
+
+.weather-icon.cloudy {
+    color: var(--muted-foreground);
+}
+
+/* Traffic Status Icons */
+.status-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.status-icon.normal {
+    color: var(--success);
+}
+
+.status-icon.warning {
+    color: var(--warning);
+}
+
+.status-icon.critical {
+    color: var(--destructive);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .main-content {
+        padding: 24px;
+        gap: 24px;
+    }
+    
+    .temperature {
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+    
+    .weather-main {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .weather-details {
+        text-align: center;
+    }
+    
+    .temperature {
+        font-size: 48px;
+    }
+}
